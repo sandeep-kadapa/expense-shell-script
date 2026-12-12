@@ -1,8 +1,8 @@
 #!/bin/bash
 
 USER=$(id -u)
-TIMESTAMP=$("date +%F-%H-%M")
-SCRIPTNAME=$("echo $0 | cut -d '.' -f1")
+TIMESTAMP=$(date +%F-%H-%M)
+SCRIPTNAME=$(echo $0 | cut -d '.' -f1)
 LOGFILE="/tmp/logs/$SCRIPTNAME-$TIMESTAMP-server.log"
 
 VALIDATE () {
