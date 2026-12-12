@@ -26,31 +26,33 @@ else
     echo "Script Running"
 fi
 
+mkdir -p /tmp/logs
+
 dnf install nginx -y &>>$LOGFILE
 VALIDATE $? "Installing nginx"
 
 systemctl enable nginx &>>$LOGFILE
 VALIDATE $? "Enabling nginx service"
 
-systemctl start nginx
+systemctl start nginx &>>$LOGFILE
 VALIDATE $? "Starting nginx"
 
-rm -rf /usr/share/nginx/html/*
+rm -rf /usr/share/nginx/html/* &>>$LOGFILE
 VALIDATE $? "removing default content from nginx html"
 
-curl -o /tmp/frontend.zip https://expense-builds.s3.us-east-1.amazonaws.com/expense-frontend-v2.zip
+curl -o /tmp/frontend.zip https://expense-builds.s3.us-east-1.amazonaws.com/expense-frontend-v2.zip &>>$LOGFILE
 VALIDATE $? "Downloading frontend code"
 
-cd /usr/share/nginx/html
+cd /usr/share/nginx/html &>>$LOGFILE
 VALIDATE $? "Change directory to nginx html location"
 
-unzip /tmp/frontend.zip
+unzip /tmp/frontend.zip &>>$LOGFILE
 VALIDATE $? "Unzipping frontend code"
 
-cp /home/ec2-user/expense-shell-script/expense.conf /etc/nginx/default.d/expense.conf
+cp /home/ec2-user/expense-shell-script/expense.conf /etc/nginx/default.d/expense.conf  &>>$LOGFILE
 VALIDATE $? "Copying frontend configuration file"
 
-systemctl restart nginx
+systemctl restart nginx &>>$LOGFILE
 VALIDATE $? "Restarting nginx service"
 
 echo "Frontend configuration completed"
