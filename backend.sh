@@ -4,6 +4,10 @@ USER=$(id -u)
 TIMESTAMP=$(date +%F-%H-%M)
 SCRIPTNAME=$(echo $0 | cut -d '.' -f1)
 LOGFILE="/tmp/logs/$SCRIPTNAME-$TIMESTAMP-server.log"
+R=$(echo -e "\e[31m")
+G=$(echo -e "\e[32m")
+Y=$(echo -e "\e[33m")
+N=$(echo -e "\e[0m")
 
 VALIDATE () {
     if [ $1 -ne 0 ]
@@ -22,14 +26,17 @@ else
     echo "Script Running"
 fi
 
-dnf module enable nodejs:20 -y
-VALIDATE $? "Enabling Nodejs 20"
 
 dnf install nodejs -y
 VALIDATE $? "Installing Nodejs"
 
-if useradd expense
-VALIDATE $? "Adding user Expense"
+if useradd expense || id "expense"
+then
+    echo "Expense user $G created $N"
+else
+    echo "Unable to create Expense user"
+    exit 1
+fi
 
 mkdir -p /app
 VALIDATE $? "Creating App directory"
