@@ -37,7 +37,7 @@ fi
 
 # Creating Logs directory
 
-if mkdir -p /tmp/logs &>>$LOGFILE
+if mkdir /tmp/logs &>>$LOGFILE
 then
     echo "Logs Directory created in tmp location"
 else
