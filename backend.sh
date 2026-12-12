@@ -22,12 +22,13 @@ VALIDATE () {
 if [ $USER -ne 0 ]
 then
     echo "Please run this script with root access"
+    exit 1
 else
     echo "Script Running"
 fi
 
 
-dnf install nodejs -y
+dnf install nodejs -y &>>$LOGFILE
 VALIDATE $? "Installing Nodejs"
 
 if useradd expense || id "expense"
@@ -38,7 +39,7 @@ else
     exit 1
 fi
 
-mkdir -p /app
+mkdir -p /app &>>$LOGFILE
 VALIDATE $? "Creating App directory"
 
 curl -o /tmp/backend.zip https://expense-builds.s3.us-east-1.amazonaws.com/expense-backend-v2.zip
@@ -46,36 +47,36 @@ VALIDATE $? "Downloading backend code"
 
 cd /app
 
-unzip /tmp/backend.zip
+unzip /tmp/backend.zip &>>$LOGFILE
 VALIDATE $? "Unzipping backend code"
 
 cd /app
 
-npm install
+npm install &>>$LOGFILE
 VALIDATE $? "Installing npm dependencies"
 
 cp /home/ec2-user/expense-shell-script/backend.service /etc/systemd/system/backend.service
 VALIDATE $? "Copying Backend service file to systemd"
 
-systemctl daemon-reload
+systemctl daemon-reload &>>$LOGFILE
 VALIDATE $? "reload service"
 
-systemctl start backend
+systemctl start backend &>>$LOGFILE
 VALIDATE $? "Starting backend service"
 
-systemctl enable backend
+systemctl enable backend &>>$LOGFILE
 VALIDATE $? "Enabling backend service"
 
-dnf install mysql -y
+dnf install mysql -y &>>$LOGFILE
 VALIDATE $? "Installing mysql client"
 
-echo "Enter mysql root Password"
+echo "Enter mysql root Password" &>>$LOGFILE
 read -p "Enter Password: " mysql_root_Password
 
 mysql -h db.sandeepkadapa.online -uroot -p$mysql_root_Password < /app/schema/backend.sql
 VALIDATE $? "Load Schema to mysql"
 
-systemctl restart backend
+systemctl restart backend &>>$LOGFILE
 VALIDATE $? "Restarting backend service"
 
 echo "Backend setup completed"
