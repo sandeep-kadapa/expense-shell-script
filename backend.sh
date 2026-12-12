@@ -22,9 +22,6 @@ else
     echo "Script Running"
 fi
 
-dnf module disable nodejs -y
-VALIDATE $? "Disabling NodeJS"
-
 dnf module enable nodejs:20 -y
 VALIDATE $? "Enabling Nodejs 20"
 
