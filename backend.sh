@@ -72,7 +72,7 @@ VALIDATE $? "Installing mysql client"
 echo "Enter mysql root Password"
 read -p "Enter Password: " mysql_root_Password
 
-mysql -h db.sandeepkadapa.online -uroot -p$mysql_root_Password < /app/schema/backend.sql
+mysql -h db.sandeepkadapa.online -uexpense -p$mysql_root_Password < /app/schema/backend.sql
 VALIDATE $? "Load Schema to mysql"
 
 systemctl restart backend
